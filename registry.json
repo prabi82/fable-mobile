@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "description": "Anti-sameness registry for fable-mobile. Append each completed project. New rolls are compared against the last 3 entries; colliding axes are bumped.",
+  "projects": []
+}
