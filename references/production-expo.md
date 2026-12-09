@@ -5,7 +5,17 @@ Expo / React Native.
 
 ## Stack
 
-- Expo (latest SDK) + expo-router for file-based navigation
+- **Expo SDK:** Start on the current stable SDK — see the version table at
+  [Expo SDK reference](https://docs.expo.dev/versions/latest/). As of late 2026,
+  SDK 58 ships React Native 0.88 and React 19.3; upgrade with
+  `npx expo install expo@latest` plus `npx expo install --fix` (release notes per
+  version: [SDK changelog index](https://expo.dev/changelog)).
+- **New Architecture:** SDK 55 and later always run the New Architecture; it cannot
+  be disabled ([Expo New Architecture guide](https://docs.expo.dev/guides/new-architecture/)).
+  Audit third-party native modules for New Architecture support before upgrading from
+  SDK 54 or earlier.
+- **expo-router** for file-based navigation (prefer system-shaped navigation primitives
+  such as `Stack` and native tabs where they match the rolled nav pattern).
 - NativeWind or StyleSheet with a tokens module mirroring the prototype's custom
   properties
 - Auth: expo-auth-session / provider SDK; expo-local-authentication for biometric
@@ -80,14 +90,51 @@ annotations → expo-haptics calls at the annotated intents.
 - Android-first: Material ripples, system back handling verified
 - Both: safe areas via react-native-safe-area-context everywhere
 
-### 7. Verify production build
+### 7. Store targets and compliance
 
-- [ ] `npx expo prebuild && npx expo run:ios / run:android` clean (or EAS build)
+Each Expo SDK pins Android `compileSdkVersion` / `targetSdkVersion` and minimum iOS
+— see the support table in [Expo SDK reference](https://docs.expo.dev/versions/latest/).
+Match or exceed [Google Play target API level requirements](https://support.google.com/googleplay/android-developer/answer/11926878)
+for submission dates (phone apps: API 36 for new apps and updates from 31 Aug 2026).
+Override deliberately with `expo-build-properties` only when you know why.
+
+**Apple App Store**
+
+- Ship a valid app-level `PrivacyInfo.xcprivacy` (data collected + Required Reason APIs).
+  Listed third-party SDKs must include their own manifests in the SDK version you embed
+  ([third-party SDK requirements](https://developer.apple.com/support/third-party-SDK-requirements/)).
+- If the app shares personal data with third parties — including third-party AI — disclose
+  where and obtain explicit permission before doing so (App Review Guideline 5.1.2(i),
+  [Nov 2025 guidelines update](https://developer.apple.com/news/?id=ey6d8onl)).
+- Custom native SDKs: follow [Adding a privacy manifest](https://developer.apple.com/documentation/bundleresources/adding-a-privacy-manifest-to-your-app-or-third-party-sdk).
+
+**Google Play**
+
+- Complete the Data safety section in Play Console so it matches runtime collection
+  and the privacy policy ([User data policy](https://support.google.com/googleplay/android-developer/answer/10144311)).
+
+**iOS 27+ / Liquid Glass builds**
+
+- SDK 58+ targets the iOS 27 SDK (UIKit scene lifecycle, resizable iPhone windows). If
+  you customize `AppDelegate` or orientation locks, read the [SDK 58 iOS 27 notes](https://expo.dev/changelog/sdk-58)
+  and scene lifecycle migration guide before release.
+- Prefer system navigation (`expo-router` native tabs / stack, or Expo UI navigation
+  components) so tab bars and toolbars pick up Liquid Glass; remove redundant custom
+  chrome backgrounds that fight the system material.
+
+### 8. Verify production build
+
+- [ ] `npx expo prebuild && npx expo run:ios / run:android` clean (or EAS build) on
+      current Xcode / Android SDK versions pinned by your Expo SDK
 - [ ] Tab-through equivalent: full journey on device/simulator
 - [ ] Push notification opens the designed landing via deep link
 - [ ] Dynamic Type / font scale +30% survives
 - [ ] Dark mode (if rolled) verified on device
+- [ ] iOS: verify with Reduce Transparency and Increase Contrast enabled (Liquid Glass
+      / materials must stay legible)
 - [ ] Offline flow (if pack demands) tested in airplane mode
+- [ ] Privacy manifest validates in Xcode; Play Data safety and App privacy labels
+      match actual SDK/data behavior
 - [ ] Phase 6 verification re-run on device
 
 ## Do not migrate blindly

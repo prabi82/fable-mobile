@@ -28,6 +28,45 @@ in neutral device frames, but details must be consistent with the posture.
 | Alerts | Center alert, 2 actions max | Dialog, actions right-aligned | Center alert |
 | Search | Pull-down or nav-bar search field | Persistent field or icon-expand | Field under title |
 
+## Current platform design notes (2025–2026)
+
+Use these when the brief's platform posture is **iOS-first** or **Android-first**. They
+complement the table above; they do not replace the rolled tokens or industry pack.
+
+### iOS — Liquid Glass (iOS 26+, iOS 27 SDK)
+
+Apple's Liquid Glass material is for the **navigation/controls layer** (tab bars,
+toolbars, sheets, sidebars) floating above content — not for cards, lists, or app
+backgrounds ([HIG Materials — Liquid Glass](https://developer.apple.com/design/human-interface-guidelines/materials),
+[Adopting Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass)).
+
+For **prototypes**:
+
+- Keep content on calm `--surface-*` tokens; let chrome read lighter / more translucent
+  than the content layer (hint with `backdrop-filter` on tab bars only if iOS-first).
+- Do not cover every card or list row in glass — it reads as a template and breaks hierarchy.
+- Test legibility: note in BRIEF that production must be checked with Reduce Transparency
+  and Increase Contrast (same as Phase 6 motion checks).
+
+For **production (Expo)**: system navigation components pick up Liquid Glass on current
+SDKs; see `references/production-expo.md` — avoid custom solid nav backgrounds that
+override the system material.
+
+### Android — Material 3 Expressive
+
+Material 3 Expressive adds spring-based motion (expressive vs standard schemes),
+richer shape, and more configurable top bars and button groups
+([M3 Expressive overview](https://m3.material.io/),
+[motion physics May 2025](https://m3.material.io/styles/motion/overview/how-it-works)).
+
+For **Android-first** consumer apps:
+
+- Map the rolled **spring-playful** motion personality to expressive, bouncy transitions;
+  **instant-utilitarian** / field packs align better with the **standard** (minimal bounce)
+  scheme.
+- Primary actions stay in content or bottom navigation; use a FAB only when the industry
+  pack justifies it (unchanged rule — Expressive does not mean FAB everywhere).
+
 ## Safe areas (prototype must respect)
 
 ```css
