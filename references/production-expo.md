@@ -112,6 +112,20 @@ Override deliberately with `expo-build-properties` only when you know why.
 
 - Complete the Data safety section in Play Console so it matches runtime collection
   and the privacy policy ([User data policy](https://support.google.com/googleplay/android-developer/answer/10144311)).
+- By **15 Feb 2027**, meet [Google Play Product Requirements](https://support.google.com/googleplay/android-developer/answer/18852573)
+  announced [9 Dec 2026](https://support.google.com/googleplay/android-developer/answer/19029379):
+  - **Memory:** on phones and tablets, keep daily P90 memory usage (anonymous RSS + swap) and
+    bitmap memory below the documented thresholds; review the **Memory** section in
+    [Android vitals](https://support.google.com/googleplay/android-developer/answer/18852573)
+    after release.
+  - **DEX:** if an uploaded bundle has **>10 MB** of DEX code (**>50 MB** for games), achieve at
+    least **25%** coverage across optimization, shrinking, and obfuscation on all form factors
+    (e.g. R8); check DEX size and optimization in Play Console **App bundle explorer**.
+  - **Enforcement (from 15 Feb 2027):** non-compliance may trigger reduced visibility, update
+    limits, or paused new installs ([deadlines table](https://support.google.com/googleplay/android-developer/table/12921780?hl=en)).
+- Store listings must not enable dishonest behavior; [Deceptive Behavior](https://support.google.com/googleplay/android-developer/answer/17006354)
+  now explicitly lists **government seals** among prohibited generated or facilitated items
+  ([Dec 2026 clarification](https://support.google.com/googleplay/android-developer/answer/19029379)).
 
 **iOS 27+ / Liquid Glass builds**
 
@@ -135,6 +149,12 @@ Override deliberately with `expo-build-properties` only when you know why.
 - [ ] Offline flow (if pack demands) tested in airplane mode
 - [ ] Privacy manifest validates in Xcode; Play Data safety and App privacy labels
       match actual SDK/data behavior
+- [ ] Android release: R8 minification enabled for store builds via `expo-build-properties`
+      (`android.enableMinifyInReleaseBuilds`; use `enableShrinkResourcesInReleaseBuilds` only
+      together with minify) — [Build properties](https://docs.expo.dev/versions/latest/sdk/build-properties/)
+- [ ] After a Play release: DEX optimization in **App bundle explorer**; memory P90 under
+      **Android vitals → Memory** within Product Requirements thresholds
+      ([guidance](https://support.google.com/googleplay/android-developer/answer/18852573))
 - [ ] Phase 6 verification re-run on device
 
 ## Do not migrate blindly
